@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Linguist Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "secondary-container": "#e0e3e5",
+                "secondary": "#5c5f61",
+                "surface-container": "#e5eeff",
+                "secondary-fixed": "#e0e3e5",
+                "on-surface": "#0b1c30",
+                "on-secondary-fixed-variant": "#444749",
+                "on-secondary-container": "#626567",
+                "on-primary-fixed": "#001a42",
+                "surface-dim": "#cbdbf5",
+                "primary-fixed": "#d8e2ff",
+                "on-error": "#ffffff",
+                "tertiary-fixed-dim": "#4edea3",
+                "surface-container-high": "#dce9ff",
+                "on-secondary": "#ffffff",
+                "surface-bright": "#f8f9ff",
+                "surface-container-low": "#eff4ff",
+                "surface": "#f8f9ff",
+                "primary-fixed-dim": "#adc6ff",
+                "on-background": "#0b1c30",
+                "primary": "#0058be",
+                "on-tertiary-fixed-variant": "#005236",
+                "tertiary": "#006947",
+                "on-tertiary-container": "#f5fff6",
+                "on-tertiary": "#ffffff",
+                "tertiary-container": "#00855b",
+                "on-primary-fixed-variant": "#004395",
+                "outline": "#727785",
+                "background": "#f8f9ff",
+                "on-secondary-fixed": "#191c1e",
+                "inverse-primary": "#adc6ff",
+                "primary-fixed": "#d8e2ff",
+                "surface-container-lowest": "#ffffff",
+                "tertiary-fixed": "#6ffbbe",
+                "surface-variant": "#d3e4fe",
+                "inverse-on-surface": "#eaf1ff",
+                "error-container": "#ffdad6",
+                "on-surface-variant": "#424754",
+                "on-primary-container": "#fefcff",
+                "on-primary": "#ffffff",
+                "on-error-container": "#93000a",
+                "surface-container-highest": "#d3e4fe",
+                "secondary-fixed-dim": "#c4c7c9",
+                "surface-tint": "#005ac2",
+                "outline-variant": "#c2c6d6",
+                "on-tertiary-fixed": "#002113",
+                "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-mobile": "16px",
+                "xl": "64px",
+                "md": "24px",
+                "gutter": "20px",
+                "sm": "12px",
+                "base": "8px",
+                "lg": "40px",
+                "xs": "4px",
+                "margin-desktop": "48px"
+            },
+            "fontFamily": {
+                "headline-xl": ["Lexend"],
+                "headline-md": ["Lexend"],
+                "headline-lg": ["Lexend"],
+                "label-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "body-md": ["Inter"],
+                "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-bg {
+            background: linear-gradient(90deg, rgba(33, 112, 228, 0.1) 0%, rgba(33, 112, 228, 0) 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+        .flashcard-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flashcard-flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-face {
+            backface-visibility: hidden;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-x-hidden">
+<!-- Sidebar (Desktop Only) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest border-r border-outline-variant z-40 hidden md:flex flex-col">
+<div class="px-md py-lg">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary text-headline-lg" style="font-variation-settings: 'FILL' 1;">translate</span>
+<span class="font-headline-md text-primary tracking-tight">Linguist</span>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-xs">
+<a class="flex items-center gap-sm px-md py-base rounded-xl text-primary active-nav-bg group transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md">Home</span>
+<div class="ml-auto w-1.5 h-1.5 rounded-full bg-primary"></div>
+</a>
+<a class="flex items-center gap-sm px-md py-base rounded-xl text-on-surface-variant hover:bg-surface-container transition-all group" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md">Lessons</span>
+</a>
+<a class="flex items-center gap-sm px-md py-base rounded-xl text-on-surface-variant hover:bg-surface-container transition-all group" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="font-label-md">Vocabulary</span>
+</a>
+<a class="flex items-center gap-sm px-md py-base rounded-xl text-on-surface-variant hover:bg-surface-container transition-all group" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-label-md">Quizzes</span>
+</a>
+<a class="flex items-center gap-sm px-md py-base rounded-xl text-on-surface-variant hover:bg-surface-container transition-all group" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-md">Statistics</span>
+</a>
+<a class="flex items-center gap-sm px-md py-base rounded-xl text-on-surface-variant hover:bg-surface-container transition-all group mt-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+<div class="p-md mt-auto">
+<div class="bg-surface-container rounded-xl p-md">
+<p class="font-label-sm text-on-surface-variant mb-xs">Daily Goal</p>
+<div class="flex items-center justify-between mb-base">
+<span class="font-label-md text-primary">Pro Plan</span>
+<span class="text-label-sm text-on-surface-variant">80%</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 80%"></div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 md:left-64 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-between px-margin-mobile md:px-margin-desktop z-30">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-body-md focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/60" placeholder="Search words or lessons" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md ml-md">
+<button class="relative p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface-container-lowest"></span>
+</button>
+<div class="flex items-center gap-base cursor-pointer group">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a friendly woman named Sarah in her late 20s, wearing a soft pastel sweater. The background is a clean, minimalist interior with warm, soft lighting, reflecting a calm and academic atmosphere that matches the premium educational UI aesthetic of the Linguist platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf8XD6a5OMFyElmgj4wppUbjiSBSP9tmVtlg2kjufwcxkR6g9GETYeSf7uJpuS-LDOreApHeSjRVmLZRnnrXJRK3rG5Pd-otU6n36M_sPwrzDrh86jD9hwWmCtXuO-7-7ptNTfsY3YJkFGx80GJyDIAINO77buI-rWAAoxn60-leXTb_lCf_3BtDVt5qtf2xkMjIuqQEGc8Vy3xOMRvXEkGeV0S7KUfQQeXX80dnGZAoOfjblwJBLofdL1osh1z0fKUFTQXQ61bYkY"/>
+</div>
+<span class="font-label-md text-on-surface hidden lg:block">Sarah Connor</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="md:ml-64 pt-20 px-margin-mobile md:px-margin-desktop pb-xl">
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Hero Section -->
+<section class="lg:col-span-8 bg-primary rounded-3xl p-lg text-on-primary relative overflow-hidden flex flex-col md:flex-row items-center gap-lg">
+
+<div class="relative z-10 flex-1">
+<h1 class="font-headline-lg text-on-primary mb-base">Welcome back, Sarah!</h1>
+<p class="font-body-lg text-primary-fixed mb-lg max-w-md">Today's Lesson: <span class="font-semibold text-white">Spanish Essential Phrases</span>. You're making great progress in your A2 journey!</p>
+<div class="space-y-base mb-lg">
+<div class="flex justify-between font-label-md">
+<span>Lesson Progress</span>
+<span>45%</span>
+</div>
+<div class="h-3 w-full bg-white/20 rounded-full overflow-hidden backdrop-blur-sm">
+<div class="h-full bg-white rounded-full transition-all duration-1000 shadow-[0_0_12px_rgba(255,255,255,0.5)]" style="width: 45%"></div>
+</div>
+</div>
+<button class="bg-white text-primary px-lg py-sm rounded-xl font-label-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-base">
+                        Continue Learning
+                        <span class="material-symbols-outlined">play_circle</span>
+</button>
+</div>
+<div class="hidden md:block relative z-10 w-48 h-48">
+<div class="absolute inset-0 bg-white/10 rounded-full animate-pulse"></div>
+<img class="relative w-full h-full object-contain" data-alt="A 3D stylized illustration of a stack of colorful language books with a glowing lightbulb above them, floating in a clean void. The style is modern, friendly, and minimalist, utilizing vibrant blues and soft shadows to represent knowledge and creative learning for a language dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDteM13PWbWc4HrsHZ3nsS3Kyf4TX2n_EOM0YelhHYKad2y6idEXI2hrcnIKolBuBxfRlqOvSPsrTLk4EQw0LE2sOPN09I1Fx8igbbunwHB-WCNoko1usJi8y7xacAihygTlEq_iOUW82ggjtBwvvctz1yBIrpTPJwVix2Gfd6ucb3-9XxmcHvNfxKvrJuRhrL-x0nuTLbEynJDgU8UHGSa51OH2CqLxplJV3WrX6XKohyJJAnZ21A0p7WOwSW-0CpMe5b2d9_-7Poe"/>
+</div>
+</section>
+<!-- Vocabulary Widget -->
+<section class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-3xl p-lg flex flex-col items-center justify-center text-center">
+<h3 class="font-headline-md text-on-surface mb-lg self-start">Mastered Words</h3>
+<div class="relative w-40 h-40 mb-lg">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-variant" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary transition-all duration-1000" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="167" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-lg text-primary">1,240</span>
+<span class="font-label-sm text-on-surface-variant">/ 2,000</span>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant">You've reached <span class="text-primary font-semibold">62%</span> of your goal to Master Level C1 vocabulary.</p>
+</section>
+<!-- Quick Practice (Flashcard) -->
+<section class="lg:col-span-4 h-80 perspective group">
+<div class="flashcard-inner relative w-full h-full cursor-pointer" id="flashcard">
+<!-- Front -->
+<div class="flashcard-face absolute inset-0 glass-card rounded-3xl p-lg flex flex-col items-center justify-center shadow-sm">
+<div class="absolute top-md left-md bg-surface-container px-base py-xs rounded-full">
+<span class="font-label-sm text-primary">Quick Practice</span>
+</div>
+<span class="material-symbols-outlined text-primary text-xl mb-md">translate</span>
+<h2 class="font-headline-lg text-on-surface">La Biblioteca</h2>
+<p class="mt-lg font-label-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">touch_app</span> Click to flip
+                        </p>
+</div>
+<!-- Back -->
+<div class="flashcard-face flashcard-back absolute inset-0 bg-surface-container rounded-3xl p-lg flex flex-col items-center justify-center border border-primary/20">
+<h2 class="font-headline-lg text-primary mb-base">The Library</h2>
+<div class="flex flex-col items-center gap-sm">
+<button class="bg-primary text-on-primary p-2 rounded-full"><span class="material-symbols-outlined">volume_up</span></button>
+<p class="font-body-md text-on-surface-variant italic text-center px-lg">"La biblioteca está abierta hasta las ocho."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Streak Tracker -->
+<section class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-3xl p-lg">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-md text-on-surface">14-Day Streak</h3>
+<div class="flex items-center gap-xs bg-error-container text-on-error-container px-base py-1 rounded-full">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-md">Impressive!</span>
+</div>
+</div>
+<div class="flex justify-between items-end h-32 overflow-x-auto scrollbar-hide pb-xs">
+<!-- Streak day generator logic (mocked) -->
+<div class="flex-1 flex flex-col items-center gap-base min-w-[40px]">
+<div class="w-8 h-20 bg-primary-fixed rounded-full flex items-center justify-center text-primary"><span class="material-symbols-outlined text-base">local_fire_department</span></div>
+<span class="font-label-sm text-on-surface-variant">Mon</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-base min-w-[40px]">
+<div class="w-8 h-24 bg-primary-fixed rounded-full flex items-center justify-center text-primary"><span class="material-symbols-outlined text-base">local_fire_department</span></div>
+<span class="font-label-sm text-on-surface-variant">Tue</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-base min-w-[40px]">
+<div class="w-8 h-16 bg-primary-fixed rounded-full flex items-center justify-center text-primary"><span class="material-symbols-outlined text-base">local_fire_department</span></div>
+<span class="font-label-sm text-on-surface-variant">Wed</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-base min-w-[40px]">
+<div class="w-8 h-28 bg-primary rounded-full flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">local_fire_department</span></div>
+<span class="font-label-md text-primary font-bold">Today</span>
+</div>
+<!-- Empty slots -->
+<div class="flex-1 flex flex-col items-center gap-base min-w-[40px]">
+<div class="w-8 h-8 bg-surface-container rounded-full border-2 border-dashed border-outline-variant"></div>
+<span class="font-label-sm text-on-surface-variant">Fri</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-base min-w-[40px]">
+<div class="w-8 h-8 bg-surface-container rounded-full border-2 border-dashed border-outline-variant"></div>
+<span class="font-label-sm text-on-surface-variant">Sat</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-base min-w-[40px]">
+<div class="w-8 h-8 bg-surface-container rounded-full border-2 border-dashed border-outline-variant"></div>
+<span class="font-label-sm text-on-surface-variant">Sun</span>
+</div>
+</div>
+</section>
+<!-- Recent Quizzes -->
+<section class="lg:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-3xl p-lg">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-md text-on-surface">Recent Quizzes</h3>
+<button class="text-primary font-label-md hover:underline">View All History</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Quiz 1 -->
+<div class="p-md bg-surface-container-low rounded-2xl flex items-center gap-md border border-transparent hover:border-primary/20 transition-all cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-lg">92%</div>
+<div>
+<p class="font-label-md text-on-surface">Verbs 101</p>
+<p class="text-label-sm text-on-surface-variant">2 days ago • Intermediate</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-on-surface-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- Quiz 2 -->
+<div class="p-md bg-surface-container-low rounded-2xl flex items-center gap-md border border-transparent hover:border-primary/20 transition-all cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-lg">88%</div>
+<div>
+<p class="font-label-md text-on-surface">Food &amp; Drink</p>
+<p class="text-label-sm text-on-surface-variant">4 days ago • Beginner</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-on-surface-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- Quiz 3 -->
+<div class="p-md bg-surface-container-low rounded-2xl flex items-center gap-md border border-transparent hover:border-primary/20 transition-all cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-lg">76%</div>
+<div>
+<p class="font-label-md text-on-surface">Home Objects</p>
+<p class="text-label-sm text-on-surface-variant">1 week ago • Beginner</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-on-surface-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB (Only on specific contexts, hidden here as it's a dashboard overview) -->
+<script>
+        // Micro-interactions
+        const flashcard = document.getElementById('flashcard');
+        flashcard.addEventListener('click', () => {
+            flashcard.classList.toggle('flashcard-flipped');
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+
+        // Hover animations for cards
+        const cards = document.querySelectorAll('.bg-surface-container-lowest, .bg-primary');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'transform 0.2s ease-out';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>
